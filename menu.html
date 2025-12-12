@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Pricing • Navegação</title>
+<style>
+:root {
+  --bg-1:#050816;
+  --bg-2:#0d1b2a;
+  --bg-3:#1b263b;
+  --accent:#e0a82e;
+  --accent-soft:#f4d58d;
+  --accent-blue:#38bdf8;
+  --text-main:#f7f9fc;
+  --card-bg:rgba(15,23,42,0.9);
+  --card-border:rgba(148,163,184,0.35);
+  --shadow-soft:0 24px 60px rgba(15,23,42,0.9);
+  --radius-card:18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  background: radial-gradient(circle at 0% 0%, #1e293b 0, #020617 55%, #000 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 32px 22px;
+  position: relative;
+}
+
+/* Aura global */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56,189,248,0.18), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(248,250,252,0.08), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(248,250,252,0.06), transparent 55%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  filter: blur(4px);
+  pointer-events: none;
+  animation: aura 22s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes aura {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(-3%,4%,0) scale(1.06); }
+}
+
+/* ====== MODO NATAL (bg geral) ====== */
+
+body.natal {
+  background: radial-gradient(circle at 0% 0%, #166534 0, #0b1120 55%, #020617 100%);
+}
+
+body.natal::before {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(248,113,113,0.35), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(74,222,128,0.35), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(250,204,21,0.28), transparent 55%);
+}
+
+/* LAYOUT PRINCIPAL */
+
+.app-shell {
+  width: 100%;
+  max-width: 1240px;
+  min-height: min(720px, 100vh - 64px);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 22px;
+}
+
+/* SIDEBAR / MENUZINHO */
+
+.sidebar {
+  background:
+    linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.94)),
+    radial-gradient(circle at 0 0, rgba(248,250,252,0.06), transparent 55%);
+  border-radius: 24px;
+  padding: 20px 18px;
+  border: 1px solid rgba(148,163,184,0.38);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  backdrop-filter: blur(22px) saturate(145%);
+  animation: slideInLeft .7s ease-out;
+}
+
+body.natal .sidebar {
+  background:
+    linear-gradient(145deg, rgba(15,23,42,0.98), rgba(22,101,52,0.9)),
+    radial-gradient(circle at 0 0, rgba(248,250,252,0.08), transparent 55%);
+  border-color: rgba(248,250,250,0.75);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(248,250,252,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, rgba(248,250,252,0.6), rgba(15,23,42,1));
+  font-size: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+}
+
+body.natal .sidebar-logo {
+  background: radial-gradient(circle at 30% 20%, rgba(254,249,195,0.9), rgba(22,101,52,1));
+  border-color: rgba(254,249,195,0.9);
+}
+
+.sidebar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-title-main {
+  font-size: 15px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.sidebar-title-sub {
+  font-size: 11px;
+  color: #9ca3af;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body.natal .sidebar-title-sub {
+  color: #facc15;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(148,163,184,0.1), rgba(148,163,184,0.55), rgba(148,163,184,0.1));
+  margin: 4px 0 2px;
+}
+
+.sidebar-group-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+/* Botões do menu */
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  border-radius: 999px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #e5e7eb;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background .22s ease,
+    border-color .22s ease,
+    transform .22s ease,
+    box-shadow .22s ease,
+    color .22s ease;
+}
+
+.nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0 0, rgba(248,250,252,0.18), transparent 55%);
+  opacity: 0;
+  transition: opacity .24s ease, transform .24s ease;
+  transform: translate3d(-8px, -8px, 0);
+}
+
+.nav-item-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15,23,42,0.8);
+  font-size: 14px;
+}
+
+body.natal .nav-item-icon {
+  background: rgba(22,101,52,0.9);
+}
+
+.nav-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav-item-title {
+  font-weight: 600;
+}
+
+.nav-item-sub {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.nav-item-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(15,23,42,0.9);
+  color: #e5e7eb;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.nav-item:hover {
+  background: rgba(15,23,42,0.78);
+  border-color: rgba(248,250,252,0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(15,23,42,0.85);
+}
+
+body.natal .nav-item:hover {
+  background: rgba(22,101,52,0.9);
+}
+
+.nav-item:hover::before {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.nav-item.active {
+  background: linear-gradient(120deg, #0f172a, #020617);
+  border-color: rgba(250,250,250,0.6);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.95);
+}
+
+body.natal .nav-item.active {
+  background: linear-gradient(120deg, #14532d, #022c22);
+}
+
+.nav-item.active .nav-item-badge {
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  color: #111827;
+}
+
+body.natal .nav-item.active .nav-item-badge {
+  background: linear-gradient(90deg, #ef4444, #facc15, #22c55e);
+  color: #111827;
+}
+
+.nav-item.active .nav-item-sub {
+  color: #cbd5f5;
+}
+
+/* Link voltar */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #9ca3af;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.55);
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  cursor: pointer;
+  transition:
+    background .22s ease,
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+.back-link:hover {
+  background: rgba(15,23,42,0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15,23,42,0.8);
+  border-color: rgba(248,250,252,0.6);
+}
+
+/* MAIN / CONTEÚDO */
+
+.main {
+  background:
+    radial-gradient(circle at 0 0, rgba(148,163,184,0.18), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(79,70,229,0.16), transparent 60%),
+    linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+  border-radius: 28px;
+  padding: 22px 26px 22px;
+  border: 1px solid rgba(148,163,184,0.4);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(20px) saturate(150%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: slideInUp .7s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+body.natal .main {
+  background:
+    radial-gradient(circle at 0 0, rgba(248,250,252,0.18), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(21,128,61,0.26), transparent 60%),
+    linear-gradient(145deg, rgba(15,23,42,0.98), rgba(22,101,52,0.97));
+  border-color: rgba(248,250,250,0.7);
+}
+
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(148,163,184,0.25);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Pisca-pisca no topo do main (só aparece no Natal) */
+.christmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.christmas-lights::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  height: 2px;
+  background: rgba(15,23,42,0.9);
+}
+
+.christmas-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 5% 60%, #f97373 0 4px, transparent 5px),
+    radial-gradient(circle at 15% 60%, #22c55e 0 4px, transparent 5px),
+    radial-gradient(circle at 25% 60%, #fde047 0 4px, transparent 5px),
+    radial-gradient(circle at 35% 60%, #60a5fa 0 4px, transparent 5px),
+    radial-gradient(circle at 45% 60%, #f97373 0 4px, transparent 5px),
+    radial-gradient(circle at 55% 60%, #22c55e 0 4px, transparent 5px),
+    radial-gradient(circle at 65% 60%, #fde047 0 4px, transparent 5px),
+    radial-gradient(circle at 75% 60%, #60a5fa 0 4px, transparent 5px),
+    radial-gradient(circle at 85% 60%, #f97373 0 4px, transparent 5px),
+    radial-gradient(circle at 95% 60%, #22c55e 0 4px, transparent 5px);
+  mix-blend-mode: screen;
+  animation: twinkle 1.7s ease-in-out infinite alternate;
+  opacity: .75;
+}
+
+body.natal .christmas-lights {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes twinkle {
+  0% { opacity: .4; filter: blur(0); }
+  100% { opacity: 1; filter: blur(0.5px); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.65);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+  box-shadow: 0 0 16px rgba(34,197,94,0.8);
+}
+
+body.natal .chip-dot {
+  background: radial-gradient(circle at 30% 30%, #fee2e2, #ef4444);
+  box-shadow: 0 0 18px rgba(239,68,68,0.9);
+}
+
+.main-title-block h1 {
+  margin: 8px 0 4px;
+  font-size: 24px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.main-title-block p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5f5;
+  max-width: 520px;
+}
+
+.main-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.main-meta-tag {
+  font-size: 11px;
+  color: #e5e7eb;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.main-meta-pill {
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.6);
+  color: #cbd5f5;
+}
+
+/* Empty state */
+
+.empty-state {
+  margin-top: 10px;
+  flex: 1;
+  border-radius: 20px;
+  border: 1px dashed rgba(148,163,184,0.7);
+  background:
+    radial-gradient(circle at 0 0, rgba(148,163,184,0.18), transparent 65%),
+    rgba(15,23,42,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 26px 20px;
+  color: #e5e7eb;
+  box-shadow: 0 18px 45px rgba(15,23,42,0.95);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+body.natal .empty-state {
+  background:
+    radial-gradient(circle at 0 0, rgba(250,250,250,0.16), transparent 65%),
+    rgba(15,23,42,0.98);
+  border-color: rgba(250,250,250,0.8);
+}
+
+.empty-state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(148,163,184,0.8);
+  background: radial-gradient(circle at 30% 20%, rgba(56,189,248,0.35), rgba(15,23,42,1));
+  font-size: 26px;
+  box-shadow: 0 16px 40px rgba(15,23,42,1);
+}
+
+body.natal .empty-state-icon {
+  background: radial-gradient(circle at 30% 20%, rgba(250,250,250,0.9), rgba(22,101,52,1));
+}
+
+.empty-state-title {
+  font-size: 17px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.empty-state-sub {
+  font-size: 13px;
+  max-width: 420px;
+  color: #cbd5f5;
+}
+
+.empty-state-hint {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: rgba(148,163,184,0.9);
+}
+
+.empty-state.hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+/* Conteúdo principal (painéis) */
+
+.main-content {
+  margin-top: 6px;
+  display: none;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.main-content.visible {
+  display: grid;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cards de conteúdo */
+
+.panel {
+  background: rgba(15,23,42,0.9);
+  border-radius: 18px;
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(148,163,184,0.4);
+  box-shadow: 0 16px 40px rgba(15,23,42,0.95);
+}
+
+body.natal .panel {
+  background: rgba(15,23,42,0.95);
+  border-color: rgba(250,250,250,0.7);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #e5e7eb;
+}
+
+.panel-tag {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.6);
+  color: #cbd5f5;
+}
+
+.panel-body {
+  font-size: 13px;
+  color: #d1d5db;
+}
+
+.panel-body ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.panel-body li {
+  margin-bottom: 4px;
+}
+
+/* Timeline / passos */
+
+.timeline {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.timeline-marker {
+  position: relative;
+  margin-top: 3px;
+}
+
+.timeline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+body.natal .timeline-dot {
+  background: #facc15;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 7px;
+  left: 3px;
+  width: 1px;
+  bottom: -6px;
+  background: rgba(148,163,184,0.55);
+}
+
+.timeline-text-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.timeline-text-desc {
+  color: #9ca3af;
+}
+
+/* STATUS BADGES */
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.status-pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.5);
+}
+
+body.natal .status-pill {
+  border-color: rgba(250,250,250,0.7);
+}
+
+/* SEÇÕES DINÂMICAS */
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* ====== BOTÃO TEMA NATAL ====== */
+
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.7);
+  background: rgba(15,23,42,0.92);
+  color: #e5e7eb;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.85);
+  backdrop-filter: blur(12px) saturate(150%);
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease,
+    color .2s ease;
+}
+
+.theme-toggle-icon {
+  font-size: 16px;
+}
+
+.theme-toggle:hover {
+  background: rgba(15,23,42,0.99);
+  border-color: rgba(248,250,252,0.85);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(15,23,42,0.98);
+}
+
+body.natal .theme-toggle {
+  background: rgba(22,101,52,0.95);
+  border-color: rgba(250,250,250,0.9);
+  color: #fef9c3;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+
+  .sidebar-header {
+    flex: 0 0 auto;
+  }
+
+  .sidebar-group-label {
+    display: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-item {
+    padding: 7px 9px;
+  }
+
+  .nav-item-sub {
+    display: none;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main {
+    padding: 18px 16px 16px;
+  }
+
+  .main-content.visible {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .theme-toggle {
+    top: 14px;
+    right: 14px;
+    padding: 6px 10px;
+    letter-spacing: .12em;
+  }
+
+  .theme-toggle span.theme-toggle-text {
+    display: none; /* no mobile mostra só o ícone */
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" type="button" onclick="toggleNatal()">
+  <span class="theme-toggle-icon" id="theme-icon">🎄</span>
+  <span class="theme-toggle-text" id="theme-text">Modo Natal</span>
+</button>
+
+<div class="app-shell">
+  <!-- SIDEBAR / MENUZINHO -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">₽</div>
+      <div class="sidebar-title">
+        <span class="sidebar-title-main">Manual Pricing</span>
+        <span class="sidebar-title-sub">Navegação</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-group-label">Procedimentos</div>
+
+    <ul class="nav-list">
+      <li class="nav-item" data-section="pedidos">
+        <div class="nav-item-icon">🧾</div>
+        <div class="nav-item-text">
+          <span class="nav-item-title">Pedido de Compras</span>
+          <span class="nav-item-sub">Da demanda à aprovação</span>
+        </div>
+        <span class="nav-item-badge">Fluxo 01</span>
+      </li>
+
+      <li class="nav-item" data-section="relatorios">
+        <div class="nav-item-icon">📊</div>
+        <div class="nav-item-text">
+          <span class="nav-item-title">Relatório a Fornecedores</span>
+          <span class="nav-item-sub">Indicadores & performance</span>
+        </div>
+        <span class="nav-item-badge">Fluxo 02</span>
+      </li>
+
+      <li class="nav-item" data-section="novo">
+        <div class="nav-item-icon">⚙️</div>
+        <div class="nav-item-text">
+          <span class="nav-item-title">Novo Fluxo</span>
+          <span class="nav-item-sub">Reservado para expansão</span>
+        </div>
+        <span class="nav-item-badge">Em breve</span>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <span>Ambiente interno • Versão 1.0</span>
+      <a class="back-link" href="index.html">
+        ← Voltar para a capa
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main">
+    <div class="christmas-lights"></div>
+
+    <div class="main-header">
+      <div class="main-title-block">
+        <div class="chip">
+          <span class="chip-dot"></span>
+          <span id="chip-text">Nenhum fluxo selecionado</span>
+        </div>
+        <h1 id="main-title">Selecione um fluxo</h1>
+        <p id="main-subtitle">
+          Use o menu à esquerda para escolher qual procedimento você quer visualizar. Assim que um fluxo
+          for selecionado, o passo a passo detalhado aparece aqui.
+        </p>
+      </div>
+      <div class="main-meta">
+        <span class="main-meta-tag" id="main-fluxo-tag">Fluxo não definido</span>
+        <span class="main-meta-pill" id="main-nivel">Impacto: —</span>
+      </div>
+    </div>
+
+    <!-- ESTADO VAZIO -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-state-icon">✨</div>
+      <div class="empty-state-title">Nenhum fluxo ativo</div>
+      <div class="empty-state-sub">
+        Comece selecionando um procedimento na lateral para ver o contexto, os responsáveis e
+        o passo a passo do processo dentro do Manual de Pricing.
+      </div>
+      <div class="empty-state-hint">
+        Clique em um dos itens do menu à esquerda para carregar o fluxo
+      </div>
+    </div>
+
+    <!-- SEÇÕES DINÂMICAS / CONTEÚDO -->
+    <div class="main-content" id="main-content">
+      <!-- Painel 1: visão geral / contexto -->
+      <section class="panel section" id="section-pedidos">
+        <div class="panel-header">
+          <span class="panel-title">Visão geral</span>
+          <span class="panel-tag">Resumo do processo</span>
+        </div>
+        <div class="panel-body">
+          <p>
+            O fluxo de Pedido de Compras organiza a jornada desde a abertura da demanda até a
+            confirmação final, garantindo que o Pricing tenha visibilidade dos impactos de custo,
+            margem e prazos antes da aprovação.
+          </p>
+          <ul>
+            <li>Origem da demanda: área solicitante (Comercial, Operações, etc.).</li>
+            <li>Checklist de informações mínimas para análise do Pricing.</li>
+            <li>Validação de custo, condição comercial e impacto na margem.</li>
+            <li>Registro das decisões e trilha de aprovação.</li>
+          </ul>
+          <div class="status-row">
+            <span class="status-pill">Responsável primário: Pricing</span>
+            <span class="status-pill">Integração com Compras</span>
+            <span class="status-pill">Depende de dados atualizados</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Painel 1: Relatórios -->
+      <section class="panel section" id="section-relatorios">
+        <div class="panel-header">
+          <span class="panel-title">Visão geral</span>
+          <span class="panel-tag">Relatórios de parceiros</span>
+        </div>
+        <div class="panel-body">
+          <p>
+            O fluxo de Relatórios para Fornecedores centraliza os indicadores críticos de
+            performance, margem e rentabilidade enviados periodicamente para parceiros
+            estratégicos.
+          </p>
+          <ul>
+            <li>Consolidação de dados de vendas, margem e volume.</li>
+            <li>Definição do período e recortes de análise.</li>
+            <li>Validação dos números pelo Pricing antes do envio.</li>
+            <li>Histórico de relatórios enviados por fornecedor.</li>
+          </ul>
+          <div class="status-row">
+            <span class="status-pill">Responsável: Pricing</span>
+            <span class="status-pill">Entrada: Dados de BI</span>
+            <span class="status-pill">Saída: PDF / Planilha consolidada</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Painel 1: Novo fluxo -->
+      <section class="panel section" id="section-novo">
+        <div class="panel-header">
+          <span class="panel-title">Visão geral</span>
+          <span class="panel-tag">Espaço reservado</span>
+        </div>
+        <div class="panel-body">
+          <p>
+            Este espaço está reservado para o próximo fluxo que será mapeado e documentado no
+            Manual de Pricing. Use este card para desenhar um processo futuro.
+          </p>
+          <ul>
+            <li>Definir nome e objetivo principal do fluxo.</li>
+            <li>Listar áreas envolvidas e responsáveis.</li>
+            <li>Mapear entradas, saídas e indicadores.</li>
+            <li>Registrar dependências e riscos.</li>
+          </ul>
+          <div class="status-row">
+            <span class="status-pill">Status: Em construção</span>
+            <span class="status-pill">Última revisão: —</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Painel 2: timeline / passo a passo -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Passo a passo</span>
+          <span class="panel-tag">Timeline do processo</span>
+        </div>
+        <div class="panel-body">
+          <ul class="timeline" id="timeline">
+            <!-- Conteúdo preenchido via JS conforme o fluxo selecionado -->
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const THEME_KEY = "manual_pricing_theme";
+
+const navItems = document.querySelectorAll(".nav-item");
+const sections = {
+  pedidos: document.getElementById("section-pedidos"),
+  relatorios: document.getElementById("section-relatorios"),
+  novo: document.getElementById("section-novo"),
+};
+
+const mainTitle = document.getElementById("main-title");
+const mainSubtitle = document.getElementById("main-subtitle");
+const mainFluxoTag = document.getElementById("main-fluxo-tag");
+const mainNivel = document.getElementById("main-nivel");
+const chipText = document.getElementById("chip-text");
+const timelineEl = document.getElementById("timeline");
+const emptyState = document.getElementById("empty-state");
+const mainContent = document.getElementById("main-content");
+
+// timelines de exemplo (ajusta do jeito que quiser depois)
+const TIMELINES = {
+  pedidos: [
+    {
+      titulo: "1. Abertura da demanda",
+      desc: "Área solicitante registra o pedido com as informações mínimas obrigatórias."
+    },
+    {
+      titulo: "2. Análise do Pricing",
+      desc: "Avaliação de custo, margem, prazo e coerência com a política comercial."
+    },
+    {
+      titulo: "3. Ajustes e alinhamentos",
+      desc: "Se necessário, retorno à área solicitante para complementar dados ou renegociar."
+    },
+    {
+      titulo: "4. Aprovação e registro",
+      desc: "Decisão final registrada no sistema, com trilha de auditoria."
+    }
+  ],
+  relatorios: [
+    {
+      titulo: "1. Extração de dados",
+      desc: "Coleta de dados consolidados de vendas, margem e volume no período definido."
+    },
+    {
+      titulo: "2. Tratamento e checagem",
+      desc: "Tratamento de outliers, conferência de consistência e validação pelo Pricing."
+    },
+    {
+      titulo: "3. Montagem do relatório",
+      desc: "Estruturação visual (tabela, gráfico, resumo executivo) para o fornecedor."
+    },
+    {
+      titulo: "4. Envio e registro",
+      desc: "Envio ao parceiro e registro da data, canal e responsável pelo disparo."
+    }
+  ],
+  novo: [
+    {
+      titulo: "1. Desenhar o processo",
+      desc: "Mapear começo, meio e fim do novo fluxo de Pricing."
+    },
+    {
+      titulo: "2. Envolver stakeholders",
+      desc: "Trazer as áreas envolvidas para validar responsabilidades e etapas."
+    },
+    {
+      titulo: "3. Definir indicadores",
+      desc: "Estabelecer quais métricas o fluxo deve impactar e como serão acompanhadas."
+    },
+    {
+      titulo: "4. Documentar no manual",
+      desc: "Registrar o fluxo neste manual com passos, papeis e pontos de atenção."
+    }
+  ]
+};
+
+function renderTimeline(tipo) {
+  const dados = TIMELINES[tipo] || [];
+  timelineEl.innerHTML = dados
+    .map((step, idx) => `
+      <li class="timeline-item">
+        <div class="timeline-marker">
+          <div class="timeline-dot"></div>
+          ${idx < dados.length - 1 ? '<div class="timeline-line"></div>' : ""}
+        </div>
+        <div>
+          <div class="timeline-text-title">${step.titulo}</div>
+          <div class="timeline-text-desc">${step.desc}</div>
+        </div>
+      </li>
+    `)
+    .join("");
+}
+
+function setFluxo(tipo) {
+  // ativa item no menu
+  navItems.forEach(item => {
+    const section = item.getAttribute("data-section");
+    item.classList.toggle("active", section === tipo);
+  });
+
+  // mostra / esconde seções
+  Object.keys(sections).forEach(key => {
+    sections[key].classList.toggle("active", key === tipo);
+  });
+
+  // atualiza header principal
+  if (tipo === "pedidos") {
+    mainTitle.textContent = "Pedido de Compras";
+    mainSubtitle.textContent =
+      "Visão geral do fluxo de Pedido de Compras: quais áreas entram, quais checkpoints o Pricing precisa validar e quais são as principais travas de aprovação.";
+    mainFluxoTag.textContent = "Fluxo 01 • Operacional";
+    mainNivel.textContent = "Nível de impacto: Alto";
+  } else if (tipo === "relatorios") {
+    mainTitle.textContent = "Relatório a Fornecedores";
+    mainSubtitle.textContent =
+      "Visão geral do fluxo de Relatórios: como o Pricing consolida dados e comunica a performance para os parceiros de maneira recorrente e confiável.";
+    mainFluxoTag.textContent = "Fluxo 02 • Relacional";
+    mainNivel.textContent = "Nível de impacto: Médio/Alto";
+  } else {
+    mainTitle.textContent = "Novo Fluxo de Pricing";
+    mainSubtitle.textContent =
+      "Espaço reservado para o próximo processo a ser mapeado e documentado. Use esta estrutura para desenhar, testar e padronizar o novo fluxo.";
+    mainFluxoTag.textContent = "Fluxo 03 • Em construção";
+    mainNivel.textContent = "Nível de impacto: A definir";
+  }
+
+  chipText.textContent = "Fluxo selecionado";
+
+  // esconde estado vazio e mostra conteúdo
+  emptyState.classList.add("hidden");
+  mainContent.classList.add("visible");
+
+  // renderiza timeline
+  renderTimeline(tipo);
+}
+
+// listeners do menuzinho
+navItems.forEach(item => {
+  item.addEventListener("click", () => {
+    const tipo = item.getAttribute("data-section");
+    setFluxo(tipo);
+  });
+});
+
+// ====== THEME (sincronizado com index) ======
+
+function applyThemeFromStorage() {
+  const stored = localStorage.getItem(THEME_KEY);
+  const isNatal = stored === "natal";
+  const body = document.body;
+  const icon = document.getElementById("theme-icon");
+  const text = document.getElementById("theme-text");
+
+  body.classList.toggle("natal", isNatal);
+
+  if (icon && text) {
+    if (isNatal) {
+      icon.textContent = "☾";
+      text.textContent = "Padrão";
+    } else {
+      icon.textContent = "🎄";
+      text.textContent = "Modo Natal";
+    }
+  }
+}
+
+function toggleNatal() {
+  const body = document.body;
+  const willBeNatal = !body.classList.contains("natal");
+  body.classList.toggle("natal", willBeNatal);
+
+  localStorage.setItem(THEME_KEY, willBeNatal ? "natal" : "padrao");
+
+  const icon = document.getElementById("theme-icon");
+  const text = document.getElementById("theme-text");
+
+  if (icon && text) {
+    if (willBeNatal) {
+      icon.textContent = "☾";
+      text.textContent = "Padrão";
+    } else {
+      icon.textContent = "🎄";
+      text.textContent = "Modo Natal";
+    }
+  }
+}
+
+// aplica o tema salvo assim que o menu carrega
+applyThemeFromStorage();
+
+// Nenhum fluxo selecionado ao iniciar (timeline vazio, painéis ocultos)
+</script>
+
+</body>
+</html>
